@@ -1,0 +1,30 @@
+{
+  "name": "nexvault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NexVault — full-stack professional cryptocurrency trading platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,user,admin -c cyan,green,magenta \"npm run dev -w @nexvault/api\" \"npm run dev -w @nexvault/user-web\" \"npm run dev -w @nexvault/admin-web\"",
+    "dev:api": "npm run dev -w @nexvault/api",
+    "dev:user": "npm run dev -w @nexvault/user-web",
+    "dev:admin": "npm run dev -w @nexvault/admin-web",
+    "build": "npm run build -w @nexvault/shared && npm run build -w @nexvault/api && npm run build -w @nexvault/user-web && npm run build -w @nexvault/admin-web",
+    "build:shared": "npm run build -w @nexvault/shared",
+    "prisma:generate": "npm run prisma:generate -w @nexvault/api",
+    "prisma:migrate": "npm run prisma:migrate -w @nexvault/api",
+    "prisma:seed": "npm run prisma:seed -w @nexvault/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
